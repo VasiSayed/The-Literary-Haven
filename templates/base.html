@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}The Literary Haven - Elegant Bookstore{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --forest-dark: #1a3a2e;
+            --emerald: #2d5f4f;
+            --sage: #4a7768;
+            --amber: #d4a574;
+            --copper: #c8956e;
+            --cream: #f4ece4;
+            --parchment: #f9f5f0;
+            --ivory: #fffef9;
+            --charcoal: #2b2d2f;
+            --warm-gray: #6b6b6b;
+            --soft-gray: #8a8a8a;
+            --border-cream: #e8dfd1;
+            --shadow-emerald: rgba(26, 58, 46, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--parchment);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Lora', serif;
+            font-weight: 600;
+            color: var(--forest-dark);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--ivory);
+            padding: 1.3rem 0;
+            border-bottom: 2px solid var(--border-cream);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(26, 58, 46, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 6px 24px rgba(26, 58, 46, 0.1);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--forest-dark) !important;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+
+        .navbar-brand:hover {
+            color: var(--emerald) !important;
+            letter-spacing: 2px;
+        }
+
+        .navbar-brand .book-icon {
+            font-size: 1.6rem;
+            color: var(--amber);
+            transition: all 0.4s ease;
+        }
+
+        .navbar-brand:hover .book-icon {
+            color: var(--copper);
+            transform: scale(1.1);
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .nav-icon {
+            color: var(--emerald);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        .nav-icon:hover {
+            color: var(--amber);
+            transform: translateY(-3px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: linear-gradient(135deg, var(--amber) 0%, var(--copper) 100%);
+            color: var(--forest-dark);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: 'Source Sans Pro', sans-serif;
+            box-shadow: 0 3px 10px rgba(212, 165, 116, 0.4);
+            border: 2px solid var(--ivory);
+        }
+
+        .btn-login, .btn-signup {
+            background: transparent;
+            color: var(--forest-dark);
+            border: 2px solid var(--emerald);
+            padding: 11px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+            letter-spacing: 0.8px;
+        }
+
+        .btn-login:hover, .btn-signup:hover {
+            background: var(--emerald);
+            color: var(--ivory);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--shadow-emerald);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--forest-dark) 100%);
+            color: var(--ivory);
+            box-shadow: 0 4px 16px rgba(45, 95, 79, 0.3);
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--forest-dark);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 10px 14px;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .menu-toggle:hover {
+            color: var(--amber);
+            background: var(--cream);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--cream);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--amber) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ivory);
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: -360px;
+            top: 0;
+            width: 360px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--forest-dark) 0%, #0f251d 100%);
+            box-shadow: 6px 0 40px rgba(0,0,0,0.25);
+            z-index: 2000;
+            transition: left 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 32px;
+            border-bottom: 2px solid rgba(212, 165, 116, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 58, 46, 0.3);
+        }
+
+        .sidebar-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--amber);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .close-sidebar {
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            color: var(--amber);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .close-sidebar:hover {
+            background: var(--amber);
+            color: var(--forest-dark);
+            transform: rotate(90deg) scale(1.1);
+            border-color: var(--amber);
+        }
+
+        .sidebar-menu {
+            padding: 24px 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 16px 32px;
+            color: var(--cream);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(212, 165, 116, 0.12);
+            color: var(--amber);
+            padding-left: 40px;
+            border-left-color: var(--amber);
+        }
+
+        .sidebar-menu a i {
+            width: 32px;
+            margin-right: 16px;
+            font-size: 1.2rem;
+            color: var(--amber);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 58, 46, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section with Carousel */
+        .hero-section {
+            background: linear-gradient(135deg, #e8dfd1 0%, #d4caba 100%);
+            padding: 80px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before, .hero-section::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .hero-section::before {
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(45, 95, 79, 0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            bottom: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .hero-carousel {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+
+        .hero-slide {
+            display: none;
+            text-align: center;
+            animation: fadeSlide 0.8s ease;
+        }
+
+        .hero-slide.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--sage) 100%);
+            color: var(--ivory);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(45, 95, 79, 0.3);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--forest-dark);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            line-height: 1.15;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--warm-gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 36px;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--forest-dark) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(45, 95, 79, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(45, 95, 79, 0.4);
+            color: var(--ivory);
+        }
+
+        .btn-hero.secondary {
+            background: transparent;
+            border: 2px solid var(--emerald);
+            color: var(--forest-dark);
+        }
+
+        .btn-hero.secondary:hover {
+            background: var(--emerald);
+            color: var(--ivory);
+        }
+
+        .hero-carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .hero-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(26, 58, 46, 0.3);
+            border: 2px solid rgba(26, 58, 46, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-indicator:hover {
+            background: var(--sage);
+            transform: scale(1.2);
+        }
+
+        .hero-indicator.active {
+            width: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--amber) 100%);
+            border-color: var(--emerald);
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 32px;
+            padding-right: 160px;
+            border: 2px solid var(--border-cream);
+            border-radius: 70px;
+            font-size: 1.05rem;
+            background: var(--ivory);
+            box-shadow: 0 10px 30px rgba(26, 58, 46, 0.08);
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--emerald);
+            box-shadow: 0 12px 40px rgba(45, 95, 79, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--forest-dark) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 14px 38px;
+            border-radius: 70px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.8px;
+            box-shadow: 0 6px 20px rgba(45, 95, 79, 0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.03);
+            box-shadow: 0 8px 28px rgba(45, 95, 79, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 58, 46, 0.7);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--ivory);
+            border-radius: 24px;
+            max-width: 520px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 32px 32px 24px;
+            border-bottom: 2px solid var(--border-cream);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--forest-dark);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--soft-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--emerald);
+            background: var(--cream);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 6px;
+            color: var(--soft-gray);
+            font-size: 0.85rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--forest-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-cream);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--emerald);
+            box-shadow: 0 4px 16px rgba(45, 95, 79, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--sage) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            box-shadow: 0 6px 18px rgba(45, 95, 79, 0.25);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(45, 95, 79, 0.35);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 2px solid var(--border-cream);
+        }
+
+        .form-link {
+            color: var(--emerald);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .form-link:hover {
+            color: var(--amber);
+            text-decoration: underline;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--soft-gray);
+            transition: all 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--emerald);
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        /* Featured Books Section */
+        .featured-section {
+            padding: 110px 0;
+            background: var(--parchment);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--forest-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--soft-gray);
+            font-size: 1.15rem;
+            margin-bottom: 80px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .book-card {
+            background: var(--ivory);
+            border: 2px solid var(--border-cream);
+            border-radius: 18px;
+            padding: 0;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            margin-bottom: 35px;
+            overflow: hidden;
+            height: 100%;
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(26, 58, 46, 0.15);
+            border-color: var(--amber);
+        }
+
+        .book-image-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e8dfd1 0%, #d4caba 100%);
+            aspect-ratio: 3/4;
+        }
+
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .book-card:hover .book-image {
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 254, 249, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border-cream);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: var(--emerald);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(26, 58, 46, 0.15);
+        }
+
+        .wishlist-btn:hover {
+            color: var(--amber);
+            transform: scale(1.15) rotate(10deg);
+            background: var(--ivory);
+            border-color: var(--amber);
+        }
+
+        .wishlist-btn.active {
+            color: var(--copper);
+            background: rgba(212, 165, 116, 0.15);
+            border-color: var(--copper);
+        }
+
+        .book-info {
+            padding: 26px;
+        }
+
+        .book-title {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--forest-dark);
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.45;
+        }
+
+        .book-author {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .book-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stars {
+            color: var(--amber);
+            font-size: 0.95rem;
+        }
+
+        .rating-text {
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .book-price {
+            font-family: 'Lora', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 20px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--sage) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.98rem;
+            letter-spacing: 0.8px;
+            box-shadow: 0 6px 18px rgba(45, 95, 79, 0.25);
+            text-transform: uppercase;
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(45, 95, 79, 0.35);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 110px 0;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .category-card {
+            background: var(--ivory);
+            border: 2px solid var(--border-cream);
+            border-radius: 20px;
+            padding: 46px 32px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(26, 58, 46, 0.12);
+            border-color: var(--amber);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 26px;
+            transition: all 0.5s ease;
+            display: inline-block;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.2) translateY(-10px);
+        }
+
+        .category-title {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--forest-dark);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .category-count {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--forest-dark) 0%, #0f251d 100%);
+            padding: 90px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-title {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cream);
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-text {
+            color: rgba(244, 236, 228, 0.85);
+            font-size: 1.15rem;
+            margin-bottom: 48px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 16px;
+            position: relative;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 18px 28px;
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            border-radius: 14px;
+            font-size: 1.05rem;
+            background: rgba(244, 236, 228, 0.08);
+            color: var(--cream);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(244, 236, 228, 0.5);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--amber);
+            background: rgba(244, 236, 228, 0.14);
+            box-shadow: 0 8px 24px rgba(212, 165, 116, 0.15);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, var(--amber) 0%, var(--copper) 100%);
+            color: var(--forest-dark);
+            border: none;
+            padding: 18px 42px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            letter-spacing: 0.8px;
+            box-shadow: 0 8px 24px rgba(212, 165, 116, 0.35);
+            text-transform: uppercase;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(212, 165, 116, 0.45);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--ivory);
+            border-top: 2px solid var(--border-cream);
+            padding: 80px 0 40px;
+        }
+
+        .footer-title {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--forest-dark);
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            color: var(--soft-gray);
+            line-height: 1.9;
+            font-size: 0.98rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .social-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--cream);
+            color: var(--emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            border: 2px solid var(--border-cream);
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--amber) 100%);
+            color: var(--ivory);
+            transform: translateY(-5px) rotate(-5deg);
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(45, 95, 79, 0.3);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--soft-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.98rem;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--emerald);
+            padding-left: 8px;
+        }
+
+        .copyright {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid var(--border-cream);
+            text-align: center;
+        }
+
+        .copyright p {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--ivory);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2.4rem;
+            }
+
+            .navbar-right {
+                gap: 16px;
+            }
+
+            .btn-login, .btn-signup {
+                padding: 9px 20px;
+                font-size: 0.85rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 320px;
+                left: -320px;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            .modal-body .row {
+                margin: 0;
+            }
+
+            .modal-body .row .col-md-6 {
+                padding: 0;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">Menu</span>
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+            <a href="{% url 'books' %}"><i class="fas fa-book"></i> All Books</a>
+            <a href="{% url 'offers' %}"><i class="fas fa-tags"></i> Special Offers</a>
+            <a href="{% url 'wishlist' %}" class="auth-only" style="display: none;"><i class="fas fa-heart"></i> My Wishlist</a>
+            <a href="{% url 'my_orders' %}" class="auth-only" style="display: none;"><i class="fas fa-box"></i> My Orders</a>
+            <a href="{% url 'home' %}" class="auth-only" style="display: none;"><i class="fas fa-user-circle"></i> Profile</a>
+            <a href="{% url 'home' %}"><i class="fas fa-envelope"></i> Contact Us</a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a href="{% url 'home' %}" class="navbar-brand">
+                        <i class="fas fa-book-open book-icon"></i>
+                        Literary Haven
+                    </a>
+                </div>
+
+                <div class="navbar-right">
+                    <!-- Wishlist Icon (shown when logged in) -->
+                    <a href="/wishlist" class="nav-icon d-none d-md-inline-block" title="Wishlist" id="wishlistIcon" style="display: none;">
+                        <i class="far fa-heart"></i>
+                        <span class="cart-badge" id="wishlistCount">0</span>
+                    </a>
+                    
+                    <!-- Cart Icon (shown when logged in) -->
+                    <a href="/cart" class="nav-icon" title="Shopping Cart" id="cartIcon" style="display: none;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <!-- User Profile (shown when logged in) -->
+                    <div class="user-profile" id="userProfile" onclick="toggleUserMenu()" style="display: none;">
+                        <div class="user-avatar" id="userAvatar">
+                            U
+                        </div>
+                        <span class="d-none d-md-inline" id="userName">User</span>
+                    </div>
+                    
+                    <!-- Logout Button (shown when logged in) -->
+                    <button class="btn-login" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+                    
+                    <!-- Login Button (shown when logged out) -->
+                    <button class="btn-login" id="loginBtn" onclick="openModal('loginModal')">Login</button>
+                    
+                    <!-- Sign Up Button (shown when logged out) -->
+                    <button class="btn-signup" id="signupBtn" onclick="openModal('registerModal')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}
+    <!-- Hero Section with Carousel -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-carousel">
+                <!-- Slide 1 -->
+                <div class="hero-slide active">
+                    <span class="hero-badge">Featured Collection</span>
+                    <h1 class="hero-title">Where Stories Come to Life</h1>
+                    <p class="hero-subtitle">Discover an exquisite collection of literary masterpieces, carefully curated for the discerning reader</p>
+                    <div class="hero-cta">
+                        <a href="/books" class="btn-hero">Explore Books</a>
+                        <a href="#featured" class="btn-hero secondary">View Featured</a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide">
+                    <span class="hero-badge">New Arrivals</span>
+                    <h1 class="hero-title">Fresh Literary Treasures</h1>
+                    <p class="hero-subtitle">Explore our latest additions featuring bestsellers and hidden gems from around the world</p>
+                    <div class="hero-cta">
+                        <a href="/books?sort=newest" class="btn-hero">See New Arrivals</a>
+                        <a href="/categories" class="btn-hero secondary">Browse Categories</a>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide">
+                    <span class="hero-badge">Special Offer</span>
+                    <h1 class="hero-title">Limited Time Deals</h1>
+                    <p class="hero-subtitle">Incredible savings on thousands of titles. Don't miss out on these exclusive offers</p>
+                    <div class="hero-cta">
+                        <a href="/offers" class="btn-hero">View Offers</a>
+                        <a href="/books?discount=true" class="btn-hero secondary">Shop Deals</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Indicators -->
+            <div class="hero-carousel-indicators">
+                <button class="hero-indicator active" onclick="goToHeroSlide(0)"></button>
+                <button class="hero-indicator" onclick="goToHeroSlide(1)"></button>
+                <button class="hero-indicator" onclick="goToHeroSlide(2)"></button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search for books, authors, or ISBN...">
+                <button class="search-btn" onclick="searchBooks()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="featured-section" id="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Masterpieces</h2>
+            <p class="section-subtitle">Handpicked literary treasures for your reading pleasure</p>
+
+            <div class="row" id="featuredBooks">
+                <div class="col-12 text-center">
+                    <div class="spinner"></div>
+                    <p class="mt-3">Loading featured books...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Literary Categories</h2>
+            <p class="section-subtitle">Explore our diverse collection across all genres</p>
+
+            <div class="row" id="categoriesContainer">
+                <!-- Categories will be loaded dynamically -->
+                <div class="col-12 text-center">
+                    <div class="spinner"></div>
+                    <p class="mt-3">Loading categories...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Join Our Book Lovers Community</h2>
+                <p class="newsletter-text">Subscribe for exclusive offers, literary insights, and personalized recommendations</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    {% endblock %}
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4 class="footer-title">About Literary Haven</h4>
+                    <p>Your distinguished destination for literary excellence. We curate an exceptional collection of timeless classics and contemporary bestsellers for passionate readers.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'books' %}">All Books</a></li>
+                        <li><a href="{% url 'offers' %}">Offers</a></li>
+                        {% if request.user.is_authenticated %}
+                        <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links" id="footerCategories">
+                        <li><a href="/books?category=fiction">Fiction</a></li>
+                        <li><a href="/books?category=history">History</a></li>
+                        <li><a href="/books?category=mystery">Mystery</a></li>
+                        <li><a href="/books?category=romance">Romance</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Literary Lane, Book City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> hello@literaryhaven.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Literary Haven. Elegantly crafted for book enthusiasts worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Welcome Back</h2>
+                <button class="close-modal" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message" id="loginSuccess"></div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" name="email" required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-field">
+                            <input type="password" class="form-input" name="password" id="loginPassword" required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword')"></i>
+                        </div>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <a href="#" class="form-link" onclick="openModal('forgotPasswordModal'); closeModal('loginModal');">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="loginBtn">
+                        Login
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" class="form-link" onclick="openModal('registerModal'); closeModal('loginModal');">Sign Up</a></p>
+                    <p class="mt-2">Or <a href="#" class="form-link" onclick="openModal('otpLoginModal'); closeModal('loginModal');">Login with OTP</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Account</h2>
+                <button class="close-modal" onclick="closeModal('registerModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message" id="registerSuccess"></div>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" name="username" required minlength="3" maxlength="150" pattern="^[\w.@+-]+$">
+                        <small style="color: var(--soft-gray); font-size: 0.85rem;">Letters, digits and @/./+/-/_ only</small>
+                        <div class="error-message" id="registerUsernameError"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-input" name="first_name" required>
+                                <div class="error-message" id="registerFirstNameError"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-input" name="last_name" required>
+                                <div class="error-message" id="registerLastNameError"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" name="email" required>
+                        <div class="error-message" id="registerEmailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-field">
+                            <input type="password" class="form-input" name="password" id="registerPassword" required minlength="8">
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('registerPassword')"></i>
+                        </div>
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="password-field">
+                            <input type="password" class="form-input" name="password2" id="registerPassword2" required minlength="8">
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('registerPassword2')"></i>
+                        </div>
+                        <div class="error-message" id="registerPassword2Error"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="registerBtn">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" class="form-link" onclick="openModal('loginModal'); closeModal('registerModal');">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Login Modal -->
+    <div class="modal" id="otpLoginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Login with OTP</h2>
+                <button class="close-modal" onclick="closeModal('otpLoginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message" id="otpSuccess"></div>
+                
+                <form id="sendOtpForm" onsubmit="handleSendOTP(event)" style="display: block;">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" name="email" id="otpEmail" required>
+                        <div class="error-message" id="otpEmailError"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="sendOtpBtn">
+                        Send OTP
+                    </button>
+                </form>
+
+                <form id="verifyOtpForm" onsubmit="handleVerifyOTP(event)" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Enter OTP</label>
+                        <input type="text" class="form-input" name="otp" maxlength="6" required>
+                        <div class="error-message" id="otpCodeError"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="verifyOtpBtn">
+                        Verify OTP
+                    </button>
+
+                    <div class="form-footer">
+                        <a href="#" class="form-link" onclick="resendOTP()">Resend OTP</a>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    <p><a href="#" class="form-link" onclick="openModal('loginModal'); closeModal('otpLoginModal');">Back to Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Reset Password</h2>
+                <button class="close-modal" onclick="closeModal('forgotPasswordModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message" id="forgotSuccess"></div>
+                
+                <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)" style="display: block;">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" name="email" id="forgotEmail" required>
+                        <div class="error-message" id="forgotEmailError"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="forgotBtn">
+                        Send Reset OTP
+                    </button>
+                </form>
+
+                <form id="resetPasswordForm" onsubmit="handleResetPassword(event)" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">OTP Code</label>
+                        <input type="text" class="form-input" name="otp" maxlength="6" required>
+                        <div class="error-message" id="resetOtpError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <div class="password-field">
+                            <input type="password" class="form-input" name="new_password" id="resetPassword" required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('resetPassword')"></i>
+                        </div>
+                        <div class="error-message" id="resetPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="password-field">
+                            <input type="password" class="form-input" name="confirm_password" id="resetPassword2" required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('resetPassword2')"></i>
+                        </div>
+                        <div class="error-message" id="resetPassword2Error"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="resetBtn">
+                        Reset Password
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p><a href="#" class="form-link" onclick="openModal('loginModal'); closeModal('forgotPasswordModal');">Back to Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Exit Intent Coupon Modal -->
+<div class="modal fade" id="exitCouponModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 12px;">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">Wait! Don’t leave...</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      
+      <div class="modal-body text-center">
+        <p>Grab an exclusive coupon before you go!</p>
+        <div style="font-size: 1.3rem; font-weight: bold; background: #ffeed2; padding: 10px; border-radius: 8px;">
+          WELCOME10 🎁
+        </div>
+        <p class="mt-2">Get 10% OFF on your first purchase</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success" onclick="applyExitCoupon()">Apply Coupon</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+let hasShownPopup = false;
+
+document.addEventListener("mouseout", function (e) {
+  if (e.clientY <= 0 && !hasShownPopup) {
+    let exitModal = new bootstrap.Modal(document.getElementById('exitModal'));
+    exitModal.show();
+    hasShownPopup = true;
+  }
+});
+</script>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        const API_BASE_URL = '/api/books';
+        const AUTH_BASE_URL = '/api/auth';
+
+        let exitPopupShown = localStorage.getItem("exitPopupShown");
+
+document.addEventListener("mouseleave", function (e) {
+    if (e.clientY < 0 || e.clientY < 10) {
+        if (!exitPopupShown) {
+            showExitCouponModal();
+            localStorage.setItem("exitPopupShown", "true");
+        }
+    }
+});
+
+function showExitCouponModal() {
+    const modal = new bootstrap.Modal(document.getElementById("exitCouponModal"));
+    modal.show();
+}
+
+
+async function applyCoupon() {
+    const code = document.getElementById('couponCode').value.toUpperCase().trim();
+    if (!code) {
+        document.getElementById('couponMessage').innerHTML = `
+            <div class="alert alert-error mt-2">
+                <i class="fas fa-exclamation-circle"></i> Please enter a coupon code
+            </div>`;
+        return;
+    }
+
+    const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    try {
+        const res = await fetchWithRefresh('/api/orders/coupons/validate/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                code: code,
+                order_amount: subtotal.toFixed(2)
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.valid) {
+            appliedCoupon = code;
+            discountAmount = parseFloat(data.discount_amount);
+            document.getElementById('discountPercent').textContent = data.discount_percent;
+            document.getElementById('couponMessage').innerHTML = `
+                <div class="alert alert-success mt-2">
+                    <i class="fas fa-check-circle"></i> Coupon applied! You saved ${data.discount_percent}%
+                </div>`;
+            updateSummary();
+        } else {
+            // Show specific errors from API
+            const errors = data.errors?.code?.[0] || "Invalid or expired coupon";
+            document.getElementById('couponMessage').innerHTML = `
+                <div class="alert alert-error mt-2">
+                    <i class="fas fa-times-circle"></i> ${errors}
+                </div>`;
+        }
+    } catch (err) {
+        document.getElementById('couponMessage').innerHTML = `
+            <div class="alert alert-error mt-2">
+                <i class="fas fa-exclamation-triangle"></i> Error applying coupon
+            </div>`;
+    }
+}
+
+
+
+function applyExitCoupon() {
+    document.getElementById("couponCode").value = "WELCOME10";
+    const modalEl = document.getElementById("exitCouponModal");
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    modal.hide();
+    applyCoupon(); // Already exists in your cart script
+}
+
+        function getAuthToken() {
+            return localStorage.getItem('access_token');
+        }
+
+        function setAuthToken(token) {
+            localStorage.setItem('access_token', token);
+        }
+
+        function removeAuthToken() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+        }
+
+        function setRefreshToken(token) {
+            localStorage.setItem('refresh_token', token);
+        }
+
+        async function refreshAccessToken() {
+            const refreshToken = localStorage.getItem('refresh_token');
+            if (!refreshToken) {
+                removeAuthToken();
+                return null;
+            }
+
+            try {
+                const response = await fetch(`${AUTH_BASE_URL}/token/refresh/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ refresh: refreshToken }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Token refresh failed');
+                }
+
+                const data = await response.json();
+                setAuthToken(data.access);
+                return data.access;
+            } catch (error) {
+                console.error('Error refreshing token:', error);
+                removeAuthToken();
+                return null;
+            }
+        }
+
+        async function apiRequest(url, options = {}) {
+            let token = getAuthToken();
+            
+            const headers = {
+                'Content-Type': 'application/json',
+                ...options.headers,
+            };
+
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+
+            try {
+                let response = await fetch(url, {
+                    ...options,
+                    headers,
+                });
+
+                // If unauthorized and we have a refresh token, try to refresh
+                if (response.status === 401 && localStorage.getItem('refresh_token')) {
+                    const newToken = await refreshAccessToken();
+                    
+                    if (newToken) {
+                        // Retry the request with new token
+                        headers['Authorization'] = `Bearer ${newToken}`;
+                        response = await fetch(url, {
+                            ...options,
+                            headers,
+                        });
+                    } else {
+                        // Refresh failed, redirect to login
+                        window.location.href = '/';
+                        throw new Error('Session expired');
+                    }
+                }
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw data;
+                }
+
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function publicApiRequest(url, options = {}) {
+            const headers = {
+                'Content-Type': 'application/json',
+                ...options.headers,
+            };
+
+            try {
+                const response = await fetch(url, {
+                    ...options,
+                    headers,
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw data;
+                }
+
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            // Clear form
+            const form = document.getElementById(modalId).querySelector('form');
+            if (form) form.reset();
+            // Clear errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.success-message').forEach(el => el.classList.remove('active'));
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('active');
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('active');
+            });
+        }
+
+        function showSuccess(elementId, message) {
+            const successElement = document.getElementById(elementId);
+            successElement.textContent = message;
+            successElement.classList.add('active');
+        }
+
+        // Authentication Functions
+        async function handleLogin(event) {
+            event.preventDefault();
+            clearErrors();
+            
+            const btn = document.getElementById('loginBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Logging in...';
+            btn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const data = {
+                email: formData.get('email'),
+                password: formData.get('password'),
+            };
+
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/login/`, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                });
+
+                if (response.tokens) {
+                    setAuthToken(response.tokens.access);
+                    setRefreshToken(response.tokens.refresh);
+                } else if (response.access && response.refresh) {
+                    setAuthToken(response.access);
+                    setRefreshToken(response.refresh);
+                }
+                
+                showSuccess('loginSuccess', response.message || 'Login successful! Redirecting...');
+                
+                setTimeout(() => {
+                    closeModal('loginModal');
+                    window.location.reload();
+                }, 1500);
+
+            } catch (error) {
+                if (error.email) {
+                    showError('loginEmailError', error.email[0]);
+                }
+                if (error.password) {
+                    showError('loginPasswordError', error.password[0]);
+                }
+                if (error.detail) {
+                    showError('loginPasswordError', error.detail);
+                }
+                if (error.non_field_errors) {
+                    showError('loginPasswordError', error.non_field_errors[0]);
+                }
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            clearErrors();
+            
+            const btn = document.getElementById('registerBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Creating Account...';
+            btn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const data = {
+                username: formData.get('username'),
+                first_name: formData.get('first_name'),
+                last_name: formData.get('last_name'),
+                email: formData.get('email'),
+                password: formData.get('password'),
+                password2: formData.get('password2'),
+            };
+
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/register/`, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                });
+
+                showSuccess('registerSuccess', response.message || 'Account created successfully! Redirecting to login...');
+                
+                setTimeout(() => {
+                    closeModal('registerModal');
+                    openModal('loginModal');
+                }, 2000);
+
+            } catch (error) {
+                if (error.username) showError('registerUsernameError', error.username[0]);
+                if (error.first_name) showError('registerFirstNameError', error.first_name[0]);
+                if (error.last_name) showError('registerLastNameError', error.last_name[0]);
+                if (error.email) showError('registerEmailError', error.email[0]);
+                if (error.password) showError('registerPasswordError', error.password[0]);
+                if (error.password2) showError('registerPassword2Error', error.password2[0]);
+                if (error.detail) showError('registerEmailError', error.detail);
+                if (error.non_field_errors) showError('registerPassword2Error', error.non_field_errors[0]);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function handleSendOTP(event) {
+            event.preventDefault();
+            clearErrors();
+            
+            const btn = document.getElementById('sendOtpBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Sending OTP...';
+            btn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const data = {
+                email: formData.get('email'),
+            };
+
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/send-otp/`, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                });
+
+                showSuccess('otpSuccess', response.message || 'OTP sent successfully! Please check your email.');
+                document.getElementById('sendOtpForm').style.display = 'none';
+                document.getElementById('verifyOtpForm').style.display = 'block';
+
+            } catch (error) {
+                if (error.email) showError('otpEmailError', error.email[0]);
+                if (error.detail) showError('otpEmailError', error.detail);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function handleVerifyOTP(event) {
+            event.preventDefault();
+            clearErrors();
+            
+            const btn = document.getElementById('verifyOtpBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Verifying...';
+            btn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const data = {
+                email: document.getElementById('otpEmail').value,
+                otp: formData.get('otp'),
+            };
+
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/verify-otp/`, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                });
+
+                // Handle token response
+                if (response.tokens) {
+                    setAuthToken(response.tokens.access);
+                    setRefreshToken(response.tokens.refresh);
+                } else if (response.access && response.refresh) {
+                    setAuthToken(response.access);
+                    setRefreshToken(response.refresh);
+                }
+                
+                showSuccess('otpSuccess', response.message || 'Login successful! Redirecting...');
+                
+                setTimeout(() => {
+                    closeModal('otpLoginModal');
+                    window.location.reload();
+                }, 1500);
+
+            } catch (error) {
+                if (error.otp) showError('otpCodeError', error.otp[0]);
+                if (error.detail) showError('otpCodeError', error.detail);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function resendOTP() {
+            const email = document.getElementById('otpEmail').value;
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/send-otp/`, {
+                    method: 'POST',
+                    body: JSON.stringify({ email }),
+                });
+                showSuccess('otpSuccess', response.message || 'OTP resent successfully!');
+            } catch (error) {
+                showError('otpCodeError', 'Failed to resend OTP. Please try again.');
+            }
+        }
+
+        async function handleForgotPassword(event) {
+            event.preventDefault();
+            clearErrors();
+            
+            const btn = document.getElementById('forgotBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Sending OTP...';
+            btn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const data = {
+                email: formData.get('email'),
+            };
+
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/forgot-password/`, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                });
+
+                showSuccess('forgotSuccess', response.message || 'Reset OTP sent! Please check your email.');
+                document.getElementById('forgotPasswordForm').style.display = 'none';
+                document.getElementById('resetPasswordForm').style.display = 'block';
+
+            } catch (error) {
+                if (error.email) showError('forgotEmailError', error.email[0]);
+                if (error.detail) showError('forgotEmailError', error.detail);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function handleResetPassword(event) {
+            event.preventDefault();
+            clearErrors();
+            
+            const btn = document.getElementById('resetBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Resetting Password...';
+            btn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const newPassword = formData.get('new_password');
+            const confirmPassword = formData.get('confirm_password');
+
+            if (newPassword !== confirmPassword) {
+                showError('resetPassword2Error', 'Passwords do not match');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+            }
+
+            const data = {
+                email: document.getElementById('forgotEmail').value,
+                otp: formData.get('otp'),
+                new_password: newPassword,
+            };
+
+            try {
+                const response = await publicApiRequest(`${AUTH_BASE_URL}/reset-password/`, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                });
+
+                showSuccess('forgotSuccess', response.message || 'Password reset successful! Redirecting to login...');
+                
+                setTimeout(() => {
+                    closeModal('forgotPasswordModal');
+                    openModal('loginModal');
+                }, 2000);
+
+            } catch (error) {
+                if (error.otp) showError('resetOtpError', error.otp[0]);
+                if (error.new_password) showError('resetPasswordError', error.new_password[0]);
+                if (error.detail) showError('resetOtpError', error.detail);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function logout() {
+            try {
+                const refreshToken = localStorage.getItem('refresh_token');
+                await apiRequest(`${AUTH_BASE_URL}/logout/`, {
+                    method: 'POST',
+                    body: JSON.stringify({ refresh: refreshToken }),
+                        headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+            } catch (error) {
+                console.error('Logout error:', error);
+            } finally {
+                removeAuthToken();
+                window.location.href = '/home';
+            }
+        }
+
+        // Books Functions
+        async function loadFeaturedBooks() {
+            try {
+                const books = await publicApiRequest(`${API_BASE_URL}/books/featured/`);
+                displayBooks(books);
+            } catch (error) {
+                console.error('Error loading books:', error);
+                document.getElementById('featuredBooks').innerHTML = `
+                    <div class="col-12 text-center">
+                        <p class="text-danger">Failed to load books. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+
+const BASE_URL = "http://127.0.0.1:8000"; 
+
+function displayBooks(books) {
+    const container = document.getElementById('featuredBooks');
+    
+    if (books.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center"><p>No books available</p></div>';
+        return;
+    }
+
+    container.innerHTML = books.slice(0, 8).map(book => {
+        const imgUrl = book.cover_image
+            ? `${BASE_URL}${book.cover_image}` 
+            : 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400'; 
+
+        return `
+            <div class="col-md-3 fade-in">
+                <div class="book-card">
+                    <div class="book-image-container">
+                        <img src="${imgUrl}" 
+                             alt="${book.title}" class="book-image">
+                        <button class="wishlist-btn" onclick="toggleWishlist(${book.id}, this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">by ${book.author_name || book.author}</p>
+                        <div class="book-rating">
+                            <span class="stars">${getStars(book.rating || 0)}</span>
+                            <span class="rating-text">(${book.rating || 0})</span>
+                        </div>
+                        <div class="book-price">${book.price}</div>
+                        <button class="btn-add-cart" onclick="addToCart(${book.id})">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // Trigger fade-in animation
+    setTimeout(() => {
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+    }, 100);
+}
+
+
+        function getStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Categories Functions
+        async function loadCategories() {
+            try {
+                const categories = await publicApiRequest(`${API_BASE_URL}/categories/`);
+                displayCategories(categories);
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                document.getElementById('categoriesContainer').innerHTML = `
+                    <div class="col-12 text-center">
+                        <p class="text-danger">Failed to load categories.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayCategories(categories) {
+            const container = document.getElementById('categoriesContainer');
+            const icons = ['book', 'landmark', 'flask', 'heart', 'user-secret', 'dragon', 'lightbulb', 'child'];
+            
+            container.innerHTML = categories.slice(0, 8).map((category, index) => `
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='/books?category=${category.id}'">
+                        <i class="fas fa-${icons[index % icons.length]} category-icon"></i>
+                        <h3 class="category-title">${category.name}</h3>
+                        <p class="category-count">${category.book_count || 0} Books</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Wishlist Functions
+        async function toggleWishlist(bookId, button) {
+            const token = getAuthToken();
+            
+            if (!token) {
+                openModal('loginModal');
+                return;
+            }
+
+            try {
+                const icon = button.querySelector('i');
+                
+                if (icon.classList.contains('far')) {
+                    // Add to wishlist
+                    await apiRequest(`${API_BASE_URL}/wishlist/add_book/`, {
+                        method: 'POST',
+                        body: JSON.stringify({ book_id: bookId }),
+                    });
+                    
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    button.classList.add('active');
+                } else {
+                    // Remove from wishlist
+                    await apiRequest(`${API_BASE_URL}/wishlist/remove_book/?book_id=${bookId}`, {
+                        method: 'DELETE',
+                    });
+                    
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    button.classList.remove('active');
+                }
+                
+                updateWishlistCount();
+            } catch (error) {
+                alert('Failed to update wishlist. Please try again.');
+            }
+        }
+
+async function updateWishlistCount() {
+    const token = getAuthToken();
+    if (!token) return;
+
+    try {
+        const response = await apiRequest(`${API_BASE_URL}/wishlist/count/`);
+
+        // Wishlist
+        const wishlistBadge = document.getElementById('wishlistCount');
+        if (wishlistBadge) {
+            wishlistBadge.textContent = response.count || 0;
+            wishlistBadge.style.display = (response.count > 0) ? 'flex' : 'none';
+        }
+
+        // Cart
+        const cartBadge = document.getElementById('cartCount');
+        if (cartBadge) {
+            cartBadge.textContent = response.cart_count || 0;
+            cartBadge.style.display = (response.cart_count > 0) ? 'flex' : 'none';
+        }
+
+    } catch (error) {
+        console.error('Failed to update counts:', error);
+    }
+}
+
+        function addToCart(bookId) {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check-circle"></i> Added!';
+            button.style.background = 'linear-gradient(135deg, #d4a574 0%, #c8956e 100%)';
+            button.style.color = 'var(--forest-dark)';
+            
+            // Here you would typically make an API call to add to cart
+            // For now, just update the UI
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = '';
+                button.style.color = '';
+            }, 2000);
+        }
+
+        // Search Function
+        function searchBooks() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                window.location.href = `/books?search=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // Enter key for search
+        document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+
+        // Newsletter Subscription
+        async function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            const btn = event.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="spinner"></span> Subscribing...';
+            btn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                alert('Thank you for subscribing!');
+                event.target.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1000);
+        }
+
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hero Carousel
+        let currentHeroSlide = 0;
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroIndicators = document.querySelectorAll('.hero-indicator');
+        let heroCarouselInterval;
+
+        function showHeroSlide(index) {
+            heroSlides.forEach(slide => slide.classList.remove('active'));
+            heroIndicators.forEach(indicator => indicator.classList.remove('active'));
+
+            if (index >= heroSlides.length) {
+                currentHeroSlide = 0;
+            } else if (index < 0) {
+                currentHeroSlide = heroSlides.length - 1;
+            } else {
+                currentHeroSlide = index;
+            }
+
+            heroSlides[currentHeroSlide].classList.add('active');
+            heroIndicators[currentHeroSlide].classList.add('active');
+        }
+
+        function goToHeroSlide(index) {
+            showHeroSlide(index);
+            resetHeroCarouselInterval();
+        }
+
+        function autoPlayHeroCarousel() {
+            currentHeroSlide++;
+            showHeroSlide(currentHeroSlide);
+        }
+
+        function resetHeroCarouselInterval() {
+            clearInterval(heroCarouselInterval);
+            heroCarouselInterval = setInterval(autoPlayHeroCarousel, 5000);
+        }
+
+        // Start hero carousel
+        heroCarouselInterval = setInterval(autoPlayHeroCarousel, 5000);
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        };
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            loadFeaturedBooks();
+            loadCategories();
+        });
+
+        // Check authentication status and update UI
+        function checkAuthStatus() {
+            const token = getAuthToken();
+            
+            if (token) {
+                console.log("User logged in");
+                
+                // Show authenticated elements
+                document.getElementById('wishlistIcon').style.display = 'inline-block';
+                document.getElementById('cartIcon').style.display = 'inline-block';
+                document.getElementById('userProfile').style.display = 'flex';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                
+                // Hide non-authenticated elements
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('signupBtn').style.display = 'none';
+                
+                // Show auth-only sidebar menu items
+                document.querySelectorAll('.auth-only').forEach(el => {
+                    el.style.display = 'flex';
+                });
+                
+                // Load user profile
+                loadUserProfile();
+                
+                // Update wishlist count
+                updateWishlistCount();
+                
+            } else {
+                console.log("Not logged in");
+                
+                // Hide authenticated elements
+                document.getElementById('wishlistIcon').style.display = 'none';
+                document.getElementById('cartIcon').style.display = 'none';
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'none';
+                
+                // Show non-authenticated elements
+                document.getElementById('loginBtn').style.display = 'inline-block';
+                document.getElementById('signupBtn').style.display = 'inline-block';
+                
+                // Hide auth-only sidebar menu items
+                document.querySelectorAll('.auth-only').forEach(el => {
+                    el.style.display = 'none';
+                });
+            }
+        }
+
+        // Load user profile data
+        async function loadUserProfile() {
+            try {
+                const response = await apiRequest(`${AUTH_BASE_URL}/profile/`);
+                
+                if (response.user) {
+                    const user = response.user;
+                    
+                    // Update user avatar with initials
+                    const firstName = user.first_name || '';
+                    const lastName = user.last_name || '';
+                    const initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase() || 'U';
+                    
+                    document.getElementById('userAvatar').textContent = initials;
+                    document.getElementById('userName').textContent = firstName || user.username || 'User';
+                    
+                    // Store user data in localStorage for quick access
+                    localStorage.setItem('user_data', JSON.stringify(user));
+                }
+            } catch (error) {
+                console.error('Failed to load user profile:', error);
+                
+                // Try to use cached user data
+                const cachedUser = localStorage.getItem('user_data');
+                if (cachedUser) {
+                    try {
+                        const user = JSON.parse(cachedUser);
+                        const firstName = user.first_name || '';
+                        const lastName = user.last_name || '';
+                        const initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase() || 'U';
+                        
+                        document.getElementById('userAvatar').textContent = initials;
+                        document.getElementById('userName').textContent = firstName || user.username || 'User';
+                    } catch (e) {
+                        console.error('Error parsing cached user data:', e);
+                    }
+                }
+            }
+        }
+
+    </script>
+
+
+
+
+</body>
+</html>

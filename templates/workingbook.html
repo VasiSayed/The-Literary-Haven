@@ -1,0 +1,1054 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    All Books - The Literary Haven
+{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --forest-dark: #1a3a2e;
+        --emerald: #2d5f4f;
+        --sage: #4a7768;
+        --amber: #d4a574;
+        --copper: #c8956e;
+        --cream: #f4ece4;
+        --parchment: #f9f5f0;
+        --ivory: #fffef9;
+        --charcoal: #2b2d2f;
+        --warm-gray: #6b6b6b;
+        --soft-gray: #8a8a8a;
+        --border-cream: #e8dfd1;
+        --shadow-emerald: rgba(26, 58, 46, 0.12);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #e8dfd1 0%, #d4caba 100%);
+        padding: 110px 0 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-title {
+        font-family: 'Lora', serif;
+        font-size: 3.5rem;
+        font-weight: 600;
+        color: var(--forest-dark);
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+    }
+
+    .page-subtitle {
+        font-family: 'Source Sans Pro', sans-serif;
+        font-size: 1.2rem;
+        color: var(--warm-gray);
+        font-weight: 400;
+    }
+
+    .filter-section {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(26, 58, 46, 0.08);
+        margin: 40px 0;
+        border: 1px solid var(--border-cream);
+        position: sticky;
+        top: 100px;
+    }
+
+    .filter-title {
+        font-family: 'Lora', serif;
+        font-size: 1.3rem;
+        color: var(--forest-dark);
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .filter-group {
+        margin-bottom: 25px;
+    }
+
+    .filter-label {
+        font-weight: 600;
+        color: var(--forest-dark);
+        margin-bottom: 10px;
+        display: block;
+        font-size: 0.95rem;
+    }
+
+    .filter-select, .filter-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--border-cream);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: 'Source Sans Pro', sans-serif;
+    }
+
+    .filter-select:focus, .filter-input:focus {
+        outline: none;
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(45, 95, 79, 0.1);
+    }
+
+    .search-bar {
+        margin-bottom: 20px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid var(--border-cream);
+        border-radius: 10px;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(45, 95, 79, 0.1);
+    }
+
+    .btn-clear-filters {
+        width: 100%;
+        background: var(--cream);
+        color: var(--forest-dark);
+        border: 2px solid var(--border-cream);
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-clear-filters:hover {
+        background: var(--emerald);
+        color: white;
+        border-color: var(--emerald);
+    }
+
+    .books-container {
+        padding: 40px 0 80px;
+    }
+
+    .results-info {
+        font-size: 1.1rem;
+        color: var(--warm-gray);
+        margin-bottom: 30px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        border: 1px solid var(--border-cream);
+    }
+
+    .loading-spinner {
+        text-align: center;
+        padding: 60px 0;
+    }
+
+    .spinner {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        border: 4px solid var(--border-cream);
+        border-radius: 50%;
+        border-top-color: var(--emerald);
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .book-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        box-shadow: 0 2px 20px rgba(26, 58, 46, 0.08);
+        margin-bottom: 30px;
+        position: relative;
+        border: 1px solid var(--border-cream);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .book-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 35px rgba(45, 95, 79, 0.15);
+    }
+
+    .book-card-img-wrapper {
+        position: relative;
+        height: 350px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--parchment), var(--cream));
+    }
+
+    .book-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .book-card-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        color: var(--emerald);
+        opacity: 0.15;
+    }
+
+    .wishlist-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--border-cream);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 10;
+    }
+
+    .wishlist-btn i {
+        color: var(--emerald);
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .wishlist-btn:hover {
+        transform: scale(1.1);
+        background: var(--emerald);
+        border-color: var(--emerald);
+    }
+
+    .wishlist-btn:hover i {
+        color: white;
+    }
+
+    .wishlist-btn.active {
+        background: var(--emerald);
+        border-color: var(--emerald);
+    }
+
+    .wishlist-btn.active i {
+        color: white;
+    }
+
+    .book-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--amber);
+        color: var(--forest-dark);
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 2px 10px rgba(212, 165, 116, 0.4);
+    }
+
+    .book-card-body {
+        padding: 30px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .book-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--forest-dark);
+        margin-bottom: 10px;
+        font-family: 'Lora', serif;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .book-author {
+        color: var(--warm-gray);
+        font-size: 1rem;
+        margin-bottom: 15px;
+        font-style: italic;
+    }
+
+    .book-meta {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .book-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--soft-gray);
+        font-size: 0.9rem;
+    }
+
+    .book-meta-item i {
+        color: var(--amber);
+    }
+
+    .book-rating {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .stars {
+        color: var(--amber);
+        font-size: 1rem;
+    }
+
+    .rating-text {
+        color: var(--soft-gray);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .book-description {
+        color: var(--warm-gray);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex: 1;
+    }
+
+    .book-footer {
+        margin-top: auto;
+    }
+
+    .book-price {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--emerald);
+        margin-bottom: 15px;
+        font-family: 'Lora', serif;
+    }
+
+    .stock-status {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .stock-status.in-stock {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+    }
+
+    .stock-status.low-stock {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+    }
+
+    .stock-status.out-of-stock {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+    }
+
+    .btn-add-cart {
+        background: linear-gradient(135deg, var(--emerald) 0%, var(--sage) 100%);
+        color: white;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(45, 95, 79, 0.2);
+    }
+
+    .btn-add-cart:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(45, 95, 79, 0.3);
+    }
+
+    .btn-add-cart:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 15px;
+        border: 1px solid var(--border-cream);
+    }
+
+    .no-results i {
+        font-size: 5rem;
+        color: var(--border-cream);
+        margin-bottom: 20px;
+    }
+
+    .no-results h3 {
+        font-family: 'Lora', serif;
+        color: var(--forest-dark);
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .no-results p {
+        color: var(--warm-gray);
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 991px) {
+        .filter-section {
+            position: static;
+            margin-bottom: 30px;
+        }
+    }
+</style>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Our Complete Collection</h1>
+        <p class="page-subtitle">Browse through our extensive library of timeless classics</p>
+    </div>
+</section>
+
+<section class="books-container">
+    <div class="container">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3">
+                <div class="filter-section">
+                    <h3 class="filter-title"><i class="fas fa-filter"></i> Filters</h3>
+                    
+                    <div class="search-bar">
+                        <input type="text" class="search-input" id="searchBooks" placeholder="Search books, authors...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Author</label>
+                        <select class="filter-select" id="authorFilter">
+                            <option value="">All Authors</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Min Price ($)</label>
+                        <input type="number" class="filter-input" id="minPrice" placeholder="0" min="0" step="0.01">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Max Price ($)</label>
+                        <input type="number" class="filter-input" id="maxPrice" placeholder="100" min="0" step="0.01">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Min Rating</label>
+                        <select class="filter-select" id="ratingFilter">
+                            <option value="">Any Rating</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="3">3+ Stars</option>
+                            <option value="2">2+ Stars</option>
+                            <option value="1">1+ Stars</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <input type="checkbox" id="inStockOnly" style="margin-right: 8px;">
+                            In Stock Only
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Sort By</label>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="-created_at">Newest First</option>
+                            <option value="created_at">Oldest First</option>
+                            <option value="price">Price: Low to High</option>
+                            <option value="-price">Price: High to Low</option>
+                            <option value="title">Name: A to Z</option>
+                            <option value="-title">Name: Z to A</option>
+                            <option value="-rating">Rating: High to Low</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-clear-filters" onclick="clearFilters()">
+                        <i class="fas fa-redo"></i> Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="col-lg-9">
+                <div class="results-info" id="resultsInfo">
+                    <i class="fas fa-circle-notch fa-spin"></i> Loading books...
+                </div>
+
+                <div class="row" id="booksGrid">
+                    <div class="col-12 loading-spinner">
+                        <div class="spinner"></div>
+                        <p class="mt-3">Loading books...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// API Configuration
+const API_BASE_URL1 = '/api/books';
+const AUTH_BASE_URL1 = '/api/auth';
+
+// Get URL parameters
+function getUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+        category: params.get('category'),
+        author: params.get('author'),
+        search: params.get('search'),
+        min_price: params.get('min_price'),
+        max_price: params.get('max_price'),
+        min_rating: params.get('min_rating'),
+        in_stock: params.get('in_stock'),
+        ordering: params.get('ordering') || '-created_at'
+    };
+}
+
+// Update URL without reload
+function updateUrl(params) {
+    const url = new URL(window.location);
+    Object.keys(params).forEach(key => {
+        if (params[key]) {
+            url.searchParams.set(key, params[key]);
+        } else {
+            url.searchParams.delete(key);
+        }
+    });
+    window.history.pushState({}, '', url);
+}
+
+// Load categories
+async function loadCategories() {
+    try {
+        const response = await fetch(`${API_BASE_URL1}/categories/`);
+        const categories = await response.json();
+        const select = document.getElementById('categoryFilter');
+        
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat.id;
+            option.textContent = cat.name;
+            select.appendChild(option);
+        });
+
+        const urlParams = getUrlParams();
+        if (urlParams.category) {
+            select.value = urlParams.category;
+        }
+    } catch (error) {
+        console.error('Error loading categories:', error);
+    }
+}
+
+// Load authors
+async function loadAuthors() {
+    try {
+        const response = await fetch(`${API_BASE_URL1}/authors/`);
+        const authors = await response.json();
+        const select = document.getElementById('authorFilter');
+        
+        authors.forEach(author => {
+            const option = document.createElement('option');
+            option.value = author.id;
+            option.textContent = author.name;
+            select.appendChild(option);
+        });
+
+        const urlParams = getUrlParams();
+        if (urlParams.author) {
+            select.value = urlParams.author;
+        }
+    } catch (error) {
+        console.error('Error loading authors:', error);
+    }
+}
+
+// Load books
+async function loadBooks() {
+    try {
+        const searchTerm = document.getElementById('searchBooks').value;
+        const category = document.getElementById('categoryFilter').value;
+        const author = document.getElementById('authorFilter').value;
+        const minPrice = document.getElementById('minPrice').value;
+        const maxPrice = document.getElementById('maxPrice').value;
+        const minRating = document.getElementById('ratingFilter').value;
+        const inStock = document.getElementById('inStockOnly').checked;
+        const ordering = document.getElementById('sortFilter').value;
+
+        const queryParams = new URLSearchParams();
+        
+        if (searchTerm) queryParams.append('search', searchTerm);
+        if (category) queryParams.append('category', category);
+        if (author) queryParams.append('author', author);
+        if (minPrice) queryParams.append('min_price', minPrice);
+        if (maxPrice) queryParams.append('max_price', maxPrice);
+        if (minRating) queryParams.append('min_rating', minRating);
+        if (inStock) queryParams.append('in_stock', 'true');
+        if (ordering) queryParams.append('ordering', ordering);
+
+        updateUrl({
+            search: searchTerm || null,
+            category: category || null,
+            author: author || null,
+            min_price: minPrice || null,
+            max_price: maxPrice || null,
+            min_rating: minRating || null,
+            in_stock: inStock ? 'true' : null,
+            ordering: ordering
+        });
+
+        const url = `${API_BASE_URL1}/books/?${queryParams.toString()}`;
+        const response = await fetch(url);
+        const books = await response.json();
+
+        displayBooks(books);
+    } catch (error) {
+        console.error('Error loading books:', error);
+        document.getElementById('booksGrid').innerHTML = `
+            <div class="col-12">
+                <div class="no-results">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error Loading Books</h3>
+                    <p>Please try again later</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Display books
+function displayBooks(books) {
+    const grid = document.getElementById('booksGrid');
+    const resultsInfo = document.getElementById('resultsInfo');
+    
+    if (!Array.isArray(books)) {
+        console.error('Books data is not an array:', books);
+        books = [];
+    }
+    
+    resultsInfo.innerHTML = `Showing <strong>${books.length}</strong> book${books.length !== 1 ? 's' : ''}`;
+
+    if (books.length === 0) {
+        grid.innerHTML = `
+            <div class="col-12">
+                <div class="no-results">
+                    <i class="fas fa-book-open"></i>
+                    <h3>No Books Found</h3>
+                    <p>Try adjusting your filters or search term</p>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = books.map(book => {
+        const stockStatus = book.stock_quantity > 10 ? 'in-stock' : 
+                           book.stock_quantity > 0 ? 'low-stock' : 'out-of-stock';
+        const stockText = book.stock_quantity > 10 ? 'In Stock' : 
+                         book.stock_quantity > 0 ? `Only ${book.stock_quantity} left` : 'Out of Stock';
+        
+        const rating = parseFloat(book.rating) || 0;
+        const showRating = rating > 0;
+        
+        return `
+            <div class="col-md-6 col-lg-4">
+                <div class="book-card">
+                    <div class="book-card-img-wrapper">
+                        <button class="wishlist-btn" onclick="toggleWishlistBook(${book.id}, this)" data-book-id="${book.id}">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        ${book.cover_image ? 
+                            `<img src="${book.cover_image}" alt="${book.title}" class="book-card-img">` :
+                            `<div class="book-card-placeholder"><i class="fas fa-book"></i></div>`
+                        }
+                        ${rating >= 4 ? '<span class="book-badge">Featured</span>' : ''}
+                    </div>
+                    <div class="book-card-body">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">by ${book.author_name || 'Unknown Author'}</p>
+                        
+                        ${showRating ? `
+                            <div class="book-rating">
+                                <span class="stars">${getStars(rating)}</span>
+                                <span class="rating-text">(${rating.toFixed(1)})</span>
+                            </div>
+                        ` : ''}
+
+                        <div class="book-meta">
+                            ${book.category_name ? `
+                                <span class="book-meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    ${book.category_name}
+                                </span>
+                            ` : ''}
+                            ${book.language ? `
+                                <span class="book-meta-item">
+                                    <i class="fas fa-language"></i>
+                                    ${book.language}
+                                </span>
+                            ` : ''}
+                        </div>
+                        
+                        ${book.description ? `
+                            <p class="book-description">${book.description}</p>
+                        ` : ''}
+                        
+                        <div class="book-footer">
+                            <div class="book-price">₹${parseFloat(book.price).toFixed(2)}</div>
+                            <span class="stock-status ${stockStatus}">${stockText}</span>
+                            <button class="btn-add-cart" 
+                                    onclick="addToCartBook(${book.id})" 
+                                    ${book.stock_quantity === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> 
+                                ${book.stock_quantity > 0 ? 'Add to Cart' : 'Out of Stock'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    // Re-mark wishlist items after displaying books
+    if (window.booksPageWishlistLoaded) {
+        setTimeout(loadWishlistItems, 100);
+    }
+}
+
+function getStars(rating) {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    let stars = '';
+    
+    for (let i = 0; i < fullStars; i++) {
+        stars += '<i class="fas fa-star"></i>';
+    }
+    if (hasHalfStar) {
+        stars += '<i class="fas fa-star-half-alt"></i>';
+    }
+    const emptyStars = 5 - Math.ceil(rating);
+    for (let i = 0; i < emptyStars; i++) {
+        stars += '<i class="far fa-star"></i>';
+    }
+    
+    return stars;
+}
+
+async function toggleWishlistBook(bookId, button) {
+    if (typeof getAuthToken !== 'function' || typeof apiRequest !== 'function') {
+        alert('Please wait for page to fully load');
+        return;
+    }
+    
+    const token = getAuthToken();
+    
+    if (!token) {
+        alert('Please login to add books to wishlist');
+        if (typeof openModal === 'function') {
+            openModal('loginModal');
+        }
+        return;
+    }
+
+    try {
+        const icon = button.querySelector('i');
+        const isInWishlist = icon.classList.contains('fas');
+        
+        if (!isInWishlist) {
+            // apiRequest returns JSON directly, not a Response object
+            const data = await apiRequest(`${API_BASE_URL1}/wishlist/add_book/`, {
+                method: 'POST',
+                body: JSON.stringify({ book_id: bookId }),
+            });
+
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            button.classList.add('active');
+        } else {
+            await apiRequest(`${API_BASE_URL1}/wishlist/remove_book/?book_id=${bookId}`, {
+                method: 'DELETE',
+            });
+
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            button.classList.remove('active');
+        }
+    } catch (error) {
+        console.error('Wishlist error:', error);
+        alert('Failed to update wishlist. Please try again.');
+    }
+}
+
+async function addToCartBook(bookId) {
+    if (typeof getAuthToken !== 'function' || typeof apiRequest !== 'function') {
+        alert('Please wait for page to fully load');
+        return;
+    }
+    
+    const token = getAuthToken();
+    
+    if (!token) {
+        alert('Please login to add books to cart');
+        if (typeof openModal === 'function') {
+            openModal('loginModal');
+        }
+        return;
+    }
+
+    try {
+        // apiRequest returns JSON directly
+        const data = await apiRequest('/api/cart/cart/', {
+            method: 'POST',
+            body: JSON.stringify({ 
+                book_id: bookId,
+                quantity: 1
+            }),
+        });
+
+        showCartNotification('Book added to cart successfully!');
+        
+        if (typeof updateCartCount === 'function') {
+            updateCartCount();
+        }
+    } catch (error) {
+        console.error('Add to cart error:', error);
+        alert('Failed to add to cart. Please try again.');
+    }
+}
+
+function showCartNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: linear-gradient(135deg, #2d5f4f 0%, #1a3a2e 100%);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 9999;
+        animation: slideInRight 0.4s ease;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    `;
+    
+    notification.innerHTML = `
+        <i class="fas fa-check-circle" style="font-size: 1.5rem; color: #d4a574;"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideInRight {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideInRight 0.4s ease reverse';
+        setTimeout(() => {
+            notification.remove();
+            style.remove();
+        }, 400);
+    }, 3000);
+}
+
+function clearFilters() {
+    document.getElementById('searchBooks').value = '';
+    document.getElementById('categoryFilter').value = '';
+    document.getElementById('authorFilter').value = '';
+    document.getElementById('minPrice').value = '';
+    document.getElementById('maxPrice').value = '';
+    document.getElementById('ratingFilter').value = '';
+    document.getElementById('inStockOnly').checked = false;
+    document.getElementById('sortFilter').value = '-created_at';
+    
+    window.history.pushState({}, '', window.location.pathname);
+    loadBooks();
+}
+
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+function initializeFiltersFromUrl() {
+    const urlParams = getUrlParams();
+    
+    if (urlParams.search) document.getElementById('searchBooks').value = urlParams.search;
+    if (urlParams.category) document.getElementById('categoryFilter').value = urlParams.category;
+    if (urlParams.author) document.getElementById('authorFilter').value = urlParams.author;
+    if (urlParams.min_price) document.getElementById('minPrice').value = urlParams.min_price;
+    if (urlParams.max_price) document.getElementById('maxPrice').value = urlParams.max_price;
+    if (urlParams.min_rating) document.getElementById('ratingFilter').value = urlParams.min_rating;
+    if (urlParams.in_stock === 'true') document.getElementById('inStockOnly').checked = true;
+    if (urlParams.ordering) document.getElementById('sortFilter').value = urlParams.ordering;
+}
+
+async function loadWishlistItems() {
+    if (typeof getAuthToken !== 'function' || typeof apiRequest !== 'function') return;
+    
+    const token = getAuthToken();
+    if (!token) return;
+
+    try {
+        // apiRequest returns JSON directly, not Response
+        const data = await apiRequest(`${API_BASE_URL1}/wishlist/`);
+        
+        if (Array.isArray(data)) {
+            const wishlistBookIds = data.map(item => item.book || item.book_id);
+            
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                const bookId = parseInt(btn.getAttribute('data-book-id'));
+                
+                if (wishlistBookIds.includes(bookId)) {
+                    const icon = btn.querySelector('i');
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    btn.classList.add('active');
+                }
+            });
+            
+            window.booksPageWishlistLoaded = true;
+        }
+    } catch (error) {
+        console.error('Error loading wishlist:', error);
+    }
+}
+async function initializePage() {
+    // Wait for base.html with longer timeout and retry
+    let retries = 0;
+    const maxRetries = 50; // 5 seconds total
+    
+    const waitForBase = () => {
+        if (typeof checkAuthStatus === 'function') {
+            console.log('Base scripts ready, initializing...');
+            proceedWithInit();
+        } else if (retries < maxRetries) {
+            retries++;
+            setTimeout(waitForBase, 100);
+        } else {
+            console.error('Timeout waiting for base scripts');
+            // Proceed anyway without auth check
+            proceedWithInit();
+        }
+    };
+    
+    waitForBase();
+}
+
+async function proceedWithInit() {
+    console.log('Starting books page initialization');
+    
+    // Force a fresh auth check
+    if (typeof checkAuthStatus === 'function') {
+        console.log('Calling checkAuthStatus from books page');
+        checkAuthStatus();
+        
+        // Give it a moment to update UI
+        await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    
+    // Load data
+    await Promise.all([
+        loadCategories(),
+        loadAuthors()
+    ]);
+    
+    initializeFiltersFromUrl();
+    await loadBooks();
+    
+    // Load wishlist if logged in
+    if (typeof getAuthToken === 'function' && getAuthToken()) {
+        setTimeout(loadWishlistItems, 500);
+    }
+    
+    // Add event listeners
+    const debouncedLoadBooks = debounce(loadBooks, 500);
+    
+    document.getElementById('searchBooks').addEventListener('input', debouncedLoadBooks);
+    document.getElementById('categoryFilter').addEventListener('change', loadBooks);
+    document.getElementById('authorFilter').addEventListener('change', loadBooks);
+    document.getElementById('minPrice').addEventListener('change', loadBooks);
+    document.getElementById('maxPrice').addEventListener('change', loadBooks);
+    document.getElementById('ratingFilter').addEventListener('change', loadBooks);
+    document.getElementById('inStockOnly').addEventListener('change', loadBooks);
+    document.getElementById('sortFilter').addEventListener('change', loadBooks);
+    
+    console.log('Books page initialized successfully');
+}
+
+// Start
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializePage);
+} else {
+    initializePage();
+}
+
+</script>
+
+{% endblock %}

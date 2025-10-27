@@ -1,0 +1,736 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Cart - The Literary Haven{% endblock %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --forest-dark: #1a3a2e;
+        --emerald: #2d5f4f;
+        --sage: #4a7768;
+        --amber: #d4a574;
+        --copper: #c8956e;
+        --cream: #f4ece4;
+        --parchment: #f9f5f0;
+        --ivory: #fffef9;
+        --charcoal: #2b2d2f;
+        --warm-gray: #6b6b6b;
+        --soft-gray: #8a8a8a;
+        --border-cream: #e8dfd1;
+        --shadow-emerald: rgba(26, 58, 46, 0.12);
+    }
+
+    body {
+        font-family: 'Lato', sans-serif;
+        background: linear-gradient(135deg, var(--parchment) 0%, var(--cream) 100%);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--forest-dark) 0%, var(--emerald) 100%);
+        padding: 80px 0 50px;
+        text-align: center;
+        color: white;
+    }
+
+    .page-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--ivory);
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+    }
+
+    .page-subtitle {
+        font-family: 'Lato', serif;
+        font-size: 1.3rem;
+        color: var(--amber);
+    }
+
+    .cart-container { padding: 60px 0; }
+
+    .cart-item {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px var(--shadow-emerald);
+        transition: all 0.3s ease;
+        display: flex;
+        gap: 25px;
+        align-items: center;
+        border: 1px solid var(--border-cream);
+    }
+
+    .cart-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(212, 165, 116, 0.25);
+    }
+
+    .item-image {
+        width: 100px;
+        height: 140px;
+        background: linear-gradient(135deg, var(--emerald), var(--sage));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .item-image i {
+        font-size: 3rem;
+        color: var(--amber);
+        opacity: 0.4;
+    }
+
+    .item-details {
+        flex: 1;
+    }
+
+    .item-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--forest-dark);
+        margin-bottom: 5px;
+    }
+
+    .item-author {
+        color: var(--warm-gray);
+        font-style: italic;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+    }
+
+    .item-stock {
+        color: #28a745;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--parchment);
+        border-radius: 30px;
+        padding: 5px 15px;
+        border: 1px solid var(--border-cream);
+    }
+
+    .qty-btn {
+        background: var(--amber);
+        color: var(--forest-dark);
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .qty-btn:hover {
+        background: var(--emerald);
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .qty-value {
+        min-width: 30px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--charcoal);
+    }
+
+    .item-price {
+        text-align: right;
+    }
+
+    .price-single {
+        color: var(--warm-gray);
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+
+    .price-total {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--sage);
+        font-family: 'Playfair Display', serif;
+    }
+
+    .item-remove {
+        background: transparent;
+        border: none;
+        color: var(--copper);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 10px;
+    }
+
+    .item-remove:hover {
+        color: #dc3545;
+        transform: scale(1.2);
+    }
+
+    .cart-summary {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px var(--shadow-emerald);
+        position: sticky;
+        top: 100px;
+        border: 1px solid var(--border-cream);
+    }
+
+    .summary-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: var(--forest-dark);
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--border-cream);
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: var(--warm-gray);
+    }
+
+    .summary-row.discount {
+        color: #28a745;
+    }
+
+    .coupon-input {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .coupon-input input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 2px solid var(--border-cream);
+        border-radius: 8px;
+        font-size: 1rem;
+        background: var(--ivory);
+    }
+
+    .coupon-input input:focus {
+        outline: none;
+        border-color: var(--amber);
+    }
+
+    .coupon-btn {
+        padding: 12px 25px;
+        background: var(--amber);
+        color: var(--forest-dark);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .coupon-btn:hover {
+        background: var(--emerald);
+        color: white;
+    }
+
+    .coupon-message {
+        margin-top: 10px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+
+    .coupon-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .coupon-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--forest-dark);
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 3px solid var(--amber);
+    }
+
+    .checkout-btn {
+        width: 100%;
+        padding: 18px;
+        background: var(--emerald);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 25px;
+    }
+
+    .checkout-btn:hover {
+        background: var(--amber);
+        color: var(--forest-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(212, 165, 116, 0.4);
+    }
+
+    .continue-shopping {
+        width: 100%;
+        padding: 15px;
+        background: white;
+        color: var(--forest-dark);
+        border: 2px solid var(--emerald);
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+
+    .continue-shopping:hover {
+        background: var(--emerald);
+        color: white;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 100px 20px;
+    }
+
+    .empty-cart i {
+        font-size: 5rem;
+        color: var(--amber);
+        opacity: 0.3;
+        margin-bottom: 30px;
+    }
+
+    .empty-cart h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--forest-dark);
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .cart-item {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .item-price {
+            text-align: center;
+        }
+
+        .item-quantity {
+            justify-content: center;
+        }
+    }
+</style>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+        <p class="page-subtitle">Review your selected books</p>
+    </div>
+</section>
+
+<section class="cart-container">
+    <div class="container">
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                <div id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal (<span id="itemCount">0</span> items):</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">₹5.99</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Tax (8%):</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    
+                    <div class="summary-row discount" id="discountRow" style="display: none;">
+                        <span>Discount (<span id="discountPercent">0</span>%):</span>
+                        <span id="discount">-₹0.00</span>
+                    </div>
+
+                    <!-- <div class="coupon-input">
+                        <input type="text" id="couponCode" placeholder="Enter coupon code">
+                        <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+                            <button class="coupon-btn" onclick="showCouponsModal()">Select Coupon</button>
+                    </div> -->
+                    <div id="couponMessage"></div>
+                    
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+
+                    <button class="checkout-btn" onclick="proceedToCheckout()">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </button>
+
+                    <button class="continue-shopping" onclick="window.location.href='/all-books.html'">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Coupon Modal -->
+<div class="modal fade" id="couponModal" tabindex="-1" aria-labelledby="couponModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="couponModalLabel">Select a Coupon</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="couponList">
+        <!-- Coupons will be loaded here dynamically -->
+        <p>Loading coupons...</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let cartItems = [];
+let appliedCoupon = null;
+let discountAmount = 0;
+
+
+async function showCouponsModal() {
+    const couponListDiv = document.getElementById('couponList');
+    couponListDiv.innerHTML = '<p>Loading coupons...</p>';
+
+    try {
+        const res = await fetchWithRefresh('/api/orders/coupons/');
+        const coupons = await res.json();
+
+        if (coupons.length === 0) {
+            couponListDiv.innerHTML = '<p>No coupons available</p>';
+            return;
+        }
+
+        couponListDiv.innerHTML = coupons.map(c => `
+            <div class="coupon-item" style="padding:10px; border-bottom:1px solid #ddd; cursor:pointer;"
+                 onclick="selectCoupon('${c.code}')">
+                <strong>${c.code}</strong> - ${c.description || c.discount_percent + '% off'}
+                <br>
+                Min Order: ₹${c.min_order_amount || 0}
+                Exp: ${c.expiry_date || 'N/A'}
+            </div>
+        `).join('');
+
+        // Show modal
+        const couponModal = new bootstrap.Modal(document.getElementById('couponModal'));
+        couponModal.show();
+
+    } catch (err) {
+        console.error('Error fetching coupons:', err);
+        couponListDiv.innerHTML = '<p>Error loading coupons</p>';
+    }
+}
+
+function selectCoupon(code) {
+    document.getElementById('couponCode').value = code;
+
+    // Close the modal
+    const modalEl = document.getElementById('couponModal');
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    modal.hide();
+
+    // Optionally apply immediately
+    applyCoupon();
+}
+
+
+async function fetchWithRefresh(url, options = {}) {
+    const accessToken = localStorage.getItem('access_token');
+    options.headers = options.headers || {};
+    options.headers['Authorization'] = `Bearer ${accessToken}`;
+
+    let res = await fetch(url, options);
+
+    if (res.status === 401) {
+        const refreshToken = localStorage.getItem('refresh_token');
+        if (!refreshToken) {
+            alert("Please login again!");
+            window.location.href = "/login/";
+            return;
+        }
+
+        const tokenRes = await fetch('/api/auth/token/refresh/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ refresh: refreshToken })
+        });
+        const tokenData = await tokenRes.json();
+
+        if (tokenData.access) {
+            localStorage.setItem('access_token', tokenData.access);
+            options.headers['Authorization'] = `Bearer ${tokenData.access}`;
+            res = await fetch(url, options);
+        } else {
+            alert("Session expired. Please login again!");
+            window.location.href = "/login/";
+            return;
+        }
+    }
+
+    return res;
+}
+
+async function fetchCart() {
+    try {
+        const res = await fetchWithRefresh('/api/cart/cart/');
+        const data = await res.json();
+
+        if (!data.items || data.items.length === 0) {
+            cartItems = [];
+        } else {
+            cartItems = data.items.map(ci => ({
+                id: ci.id,
+                book_id: ci.book.id,
+                title: ci.book.title,
+                author: ci.book.author_name || "Unknown",
+                price: parseFloat(ci.book.price),
+                quantity: ci.quantity,
+                stock: ci.is_in_stock ? "In Stock" : "Out of Stock"
+            }));
+        }
+
+        displayCart();
+    } catch (err) {
+        console.error("Error fetching cart:", err);
+    }
+}
+
+async function updateQuantity(bookId, change) {
+    const url = change > 0 ? '/api/cart/cart/increase/' : '/api/cart/cart/decrease/';
+    try {
+        await fetchWithRefresh(url, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ book_id: bookId })
+        });
+        await fetchCart();
+    } catch (err) {
+        console.error("Error updating quantity:", err);
+    }
+}
+
+async function removeItem(cartItemId) {
+    try {
+        await fetchWithRefresh(`/api/cart/cart/${cartItemId}/`, { method: 'DELETE' });
+        await fetchCart();
+    } catch (err) {
+        console.error("Error removing item:", err);
+    }
+}
+
+function updateSummary() {
+    const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const shipping = subtotal > 50 ? 0 : 5.99;
+    const tax = subtotal * 0.08;
+    const total = subtotal + shipping + tax - discountAmount;
+
+    document.getElementById('itemCount').textContent = itemCount;
+    document.getElementById('subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+    document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : `₹${shipping.toFixed(2)}`;
+    document.getElementById('tax').textContent = `₹${tax.toFixed(2)}`;
+    document.getElementById('total').textContent = `₹${total.toFixed(2)}`;
+
+    if (discountAmount > 0) {
+        document.getElementById('discountRow').style.display = 'flex';
+        document.getElementById('discount').textContent = `-₹${discountAmount.toFixed(2)}`;
+    } else {
+        document.getElementById('discountRow').style.display = 'none';
+    }
+}
+
+async function applyCoupon() {
+    const code = document.getElementById('couponCode').value.toUpperCase().trim();
+    const messageDiv = document.getElementById('couponMessage');
+    
+    if (!code) {
+        messageDiv.innerHTML = '<div class="coupon-message coupon-error"><i class="fas fa-exclamation-circle"></i> Please enter a coupon code</div>';
+        return;
+    }
+
+    const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    try {
+        const res = await fetchWithRefresh('/api/orders/coupons/validate/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                code: code,
+                order_amount: subtotal.toFixed(2)
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.valid) {
+            appliedCoupon = code;
+            discountAmount = parseFloat(data.discount_amount);
+            document.getElementById('discountPercent').textContent = data.discount_percent;
+            messageDiv.innerHTML = `<div class="coupon-message coupon-success"><i class="fas fa-check-circle"></i> Coupon applied! You saved ${data.discount_percent}%</div>`;
+            
+            // Store for checkout page
+            sessionStorage.setItem('appliedCoupon', code);
+            sessionStorage.setItem('discountAmount', discountAmount);
+            
+            updateSummary();
+            document.getElementById('couponCode').value = '';
+        } else {
+            messageDiv.innerHTML = '<div class="coupon-message coupon-error"><i class="fas fa-times-circle"></i> Invalid or expired coupon</div>';
+            appliedCoupon = null;
+            discountAmount = 0;
+            sessionStorage.removeItem('appliedCoupon');
+            sessionStorage.removeItem('discountAmount');
+            updateSummary();
+        }
+    } catch (err) {
+        console.error('Coupon error:', err);
+        messageDiv.innerHTML = '<div class="coupon-message coupon-error"><i class="fas fa-exclamation-triangle"></i> Error applying coupon</div>';
+    }
+}
+
+function proceedToCheckout() {
+    if (cartItems.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    
+    // Store coupon info for checkout
+    if (appliedCoupon) {
+        sessionStorage.setItem('appliedCoupon', appliedCoupon);
+        sessionStorage.setItem('discountAmount', discountAmount);
+    }
+    
+    window.location.href = '/checkout';
+}
+
+function displayCart() {
+    const container = document.getElementById('cartItems');
+    if (cartItems.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Your Cart is Empty</h3>
+                <p>Add some books to get started!</p>
+                <button class="checkout-btn" onclick="window.location.href='/books'" style="max-width: 300px; margin: 0 auto;">
+                    Browse Books
+                </button>
+            </div>
+        `;
+    } else {
+        container.innerHTML = cartItems.map(item => `
+            <div class="cart-item" id="cart-item-${item.id}">
+                <div class="item-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="item-details">
+                    <h3 class="item-title">${item.title}</h3>
+                    <p class="item-author">by ${item.author}</p>
+                    <p class="item-stock"><i class="fas fa-check-circle"></i> ${item.stock}</p>
+                </div>
+                <div class="item-quantity">
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="updateQuantity(${item.book_id}, -1)">−</button>
+                        <span class="qty-value" id="qty-${item.id}">${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity(${item.book_id}, 1)">+</button>
+                    </div>
+                </div>
+                <div class="item-price">
+                    <div class="price-single">$${item.price.toFixed(2)} each</div>
+                    <div class="price-total" id="price-${item.id}">$${(item.price * item.quantity).toFixed(2)}</div>
+                </div>
+                <button class="item-remove" onclick="removeItem(${item.id})" title="Remove item">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    updateSummary();
+}
+
+// Load saved coupon on page load
+window.addEventListener('DOMContentLoaded', () => {
+    const savedCoupon = sessionStorage.getItem('appliedCoupon');
+    const savedDiscount = sessionStorage.getItem('discountAmount');
+    
+    if (savedCoupon && savedDiscount) {
+        appliedCoupon = savedCoupon;
+        discountAmount = parseFloat(savedDiscount);
+    }
+});
+
+// Initial load
+fetchCart();
+</script>
+{% endblock %}

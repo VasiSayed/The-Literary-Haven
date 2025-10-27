@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            The Literary Haven - Premium Bookstore
+        {% endblock %}
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy-dark: #1e3a5f;
+            --navy-deep: #152642;
+            --burgundy: #722f37;
+            --gold-accent: #c9a961;
+            --gold-dark: #b8954a;
+            --ivory: #fdfbf7;
+            --cream: #f9f7f4;
+            --warm-white: #fefefe;
+            --slate: #4a5568;
+            --slate-light: #718096;
+            --border-elegant: #e5e1da;
+            --shadow-soft: rgba(30, 58, 95, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ivory);
+            color: var(--slate);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--navy-dark);
+        }
+
+        /* Elegant Navigation */
+        .navbar {
+            background: var(--warm-white);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-elegant);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px var(--shadow-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--navy-dark) !important;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--burgundy) !important;
+        }
+
+        .navbar-brand .book-icon {
+            font-size: 1.5rem;
+            color: var(--gold-accent);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover .book-icon {
+            transform: rotate(-10deg);
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .nav-icon {
+            color: var(--slate);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px;
+            text-decoration: none;
+        }
+
+        .nav-icon:hover {
+            color: var(--burgundy);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: linear-gradient(135deg, var(--burgundy) 0%, #8b3a45 100%);
+            color: var(--warm-white);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 2px 8px rgba(114, 47, 55, 0.3);
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--navy-dark);
+            border: 1.5px solid var(--navy-dark);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-login:hover {
+            background: var(--navy-dark);
+            color: var(--warm-white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-soft);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-dark) 100%);
+            color: var(--navy-deep);
+            border: 1.5px solid var(--gold-accent);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.2);
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 169, 97, 0.35);
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-accent) 100%);
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--navy-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .menu-toggle:hover {
+            color: var(--burgundy);
+            background: var(--cream);
+        }
+
+        /* Luxurious Sidebar */
+        .sidebar {
+            position: fixed;
+            left: -340px;
+            top: 0;
+            width: 340px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-dark) 100%);
+            box-shadow: 4px 0 30px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 28px;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold-accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: var(--ivory);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 6px;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .close-sidebar:hover {
+            color: var(--gold-accent);
+            background: rgba(201, 169, 97, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 14px 28px;
+            color: var(--ivory);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(201, 169, 97, 0.15);
+            color: var(--gold-accent);
+            padding-left: 36px;
+        }
+
+        .sidebar-menu a i {
+            width: 28px;
+            margin-right: 14px;
+            font-size: 1.1rem;
+            color: var(--gold-accent);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(21, 38, 66, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Elegant Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8dfd4 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><text x="10" y="50" font-size="40" opacity="0.02" fill="%231e3a5f">📚</text></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--slate-light);
+            max-width: 650px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .search-container {
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 28px;
+            padding-right: 140px;
+            border: 2px solid var(--border-elegant);
+            border-radius: 60px;
+            font-size: 1rem;
+            background: var(--warm-white);
+            box-shadow: 0 8px 24px var(--shadow-soft);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            box-shadow: 0 8px 32px rgba(201, 169, 97, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-deep) 100%);
+            color: var(--warm-white);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) translateY(-2px);
+            box-shadow: 0 4px 16px rgba(30, 58, 95, 0.3);
+        }
+
+        /* Premium Featured Books Section */
+        .featured-section {
+            padding: 100px 0;
+            background: var(--ivory);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--navy-dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--slate-light);
+            font-size: 1.1rem;
+            margin-bottom: 70px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .book-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border-elegant);
+            border-radius: 16px;
+            padding: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 30px;
+            overflow: hidden;
+            height: 100%;
+            position: relative;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--burgundy) 0%, var(--gold-accent) 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(30, 58, 95, 0.12);
+            border-color: var(--gold-accent);
+        }
+
+        .book-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .book-image-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8dfd4 100%);
+            aspect-ratio: 3/4;
+        }
+
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .book-card:hover .book-image {
+            transform: scale(1.08);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--warm-white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px var(--shadow-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .wishlist-btn:hover {
+            color: var(--burgundy);
+            transform: scale(1.12);
+            background: var(--ivory);
+        }
+
+        .wishlist-btn.active {
+            color: var(--burgundy);
+            background: rgba(114, 47, 55, 0.1);
+        }
+
+        .book-info {
+            padding: 24px;
+        }
+
+        .book-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .book-author {
+            color: var(--slate-light);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .book-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .stars {
+            color: var(--gold-accent);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-text {
+            color: var(--slate-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .book-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--burgundy) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 18px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-deep) 100%);
+            color: var(--warm-white);
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.2);
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.3);
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-dark) 100%);
+        }
+
+        /* Elegant Categories Section */
+        .categories-section {
+            padding: 100px 0;
+            background: var(--cream);
+        }
+
+        .category-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border-elegant);
+            border-radius: 16px;
+            padding: 40px 28px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(201, 169, 97, 0.03) 0%, rgba(114, 47, 55, 0.03) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(30, 58, 95, 0.12);
+            border-color: var(--gold-accent);
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-icon {
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, var(--gold-accent) 0%, var(--burgundy) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+            transition: all 0.4s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.15) rotateY(180deg);
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--navy-dark);
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .category-count {
+            color: var(--slate-light);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        /* Premium Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-dark) 100%);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 169, 97, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(114, 47, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-title {
+            color: var(--ivory);
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .newsletter-text {
+            color: rgba(253, 251, 247, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .newsletter-form {
+            max-width: 550px;
+            margin: 0 auto;
+            display: flex;
+            gap: 14px;
+            position: relative;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 16px 24px;
+            border: 2px solid rgba(201, 169, 97, 0.3);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(253, 251, 247, 0.08);
+            color: var(--ivory);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(253, 251, 247, 0.5);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            background: rgba(253, 251, 247, 0.12);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-dark) 100%);
+            color: var(--navy-deep);
+            border: none;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 20px rgba(201, 169, 97, 0.3);
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(201, 169, 97, 0.4);
+        }
+
+        /* Sophisticated Footer */
+        footer {
+            background: var(--warm-white);
+            border-top: 1px solid var(--border-elegant);
+            padding: 70px 0 35px;
+        }
+
+        .footer-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--navy-dark);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            color: var(--slate-light);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--cream);
+            color: var(--navy-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-elegant);
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--gold-accent) 0%, var(--burgundy) 100%);
+            color: var(--warm-white);
+            transform: translateY(-4px) rotate(5deg);
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(201, 169, 97, 0.3);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+
+        .footer-links a {
+            color: var(--slate-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--burgundy);
+            padding-left: 6px;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            color: var(--gold-accent);
+            width: 20px;
+        }
+
+        .copyright {
+            margin-top: 50px;
+            padding-top: 35px;
+            border-top: 1px solid var(--border-elegant);
+            text-align: center;
+        }
+
+        .copyright p {
+            color: var(--slate-light);
+            font-size: 0.9rem;
+        }
+
+        /* Elegant Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .navbar-right {
+                gap: 18px;
+            }
+
+            .btn-login, .btn-signup {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 300px;
+                left: -300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">Navigation</span>
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="all-books.html"><i class="fas fa-book"></i> All Books</a>
+            <a href="offers.html"><i class="fas fa-tags"></i> Special Offers</a>
+            <a href="wishlist.html"><i class="fas fa-heart"></i> My Wishlist</a>
+            <a href="orders.html"><i class="fas fa-shopping-bag"></i> My Orders</a>
+            <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-left">
+                    <button class="menu-toggle d-md-none" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a href="index.html" class="navbar-brand">
+                        <i class="fas fa-book-open book-icon"></i>
+                        Literary Haven
+                    </a>
+                </div>
+
+                <div class="navbar-right">
+                    <a href="wishlist.html" class="nav-icon d-none d-md-inline-block" title="Wishlist">
+                        <i class="far fa-heart"></i>
+                    </a>
+                    <a href="cart.html" class="nav-icon" title="Shopping Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">3</span>
+                    </a>
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Timeless Stories, Modern Experience</h1>
+            <p class="hero-subtitle">Immerse yourself in a curated collection of literary treasures and contemporary bestsellers</p>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search by title, author, or ISBN...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Featured Collection</h2>
+            <p class="section-subtitle">Curated selections from our finest literary works</p>
+
+            <div class="row">
+                <div class="col-md-3 fade-in">
+                    <div class="book-card">
+                        <div class="book-image-container">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400" alt="Book Cover" class="book-image">
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">The Midnight Library</h3>
+                            <p class="book-author">by Matt Haig</p>
+                            <div class="book-rating">
+                                <span class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </span>
+                                <span class="rating-text">(4.5)</span>
+                            </div>
+                            <div class="book-price">$24.99</div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="book-card">
+                        <div class="book-image-container">
+                            <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400" alt="Book Cover" class="book-image">
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">Atomic Habits</h3>
+                            <p class="book-author">by James Clear</p>
+                            <div class="book-rating">
+                                <span class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </span>
+                                <span class="rating-text">(5.0)</span>
+                            </div>
+                            <div class="book-price">$27.99</div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="book-card">
+                        <div class="book-image-container">
+                            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400" alt="Book Cover" class="book-image">
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">Where the Crawdads Sing</h3>
+                            <p class="book-author">by Delia Owens</p>
+                            <div class="book-rating">
+                                <span class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </span>
+                                <span class="rating-text">(4.2)</span>
+                            </div>
+                            <div class="book-price">$22.99</div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="book-card">
+                        <div class="book-image-container">
+                            <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=400" alt="Book Cover" class="book-image">
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">The Silent Patient</h3>
+                            <p class="book-author">by Alex Michaelides</p>
+                            <div class="book-rating">
+                                <span class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </span>
+                                <span class="rating-text">(4.6)</span>
+                            </div>
+                            <div class="book-price">$26.99</div>
+                            <button class="btn-add-cart">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Explore Categories</h2>
+            <p class="section-subtitle">Discover books across every genre and interest</p>
+
+            <div class="row">
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=fiction'">
+                        <i class="fas fa-book category-icon"></i>
+                        <h3 class="category-title">Fiction</h3>
+                        <p class="category-count">2,345 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=history'">
+                        <i class="fas fa-landmark category-icon"></i>
+                        <h3 class="category-title">History</h3>
+                        <p class="category-count">1,678 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=science'">
+                        <i class="fas fa-flask category-icon"></i>
+                        <h3 class="category-title">Science</h3>
+                        <p class="category-count">1,456 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=romance'">
+                        <i class="fas fa-heart category-icon"></i>
+                        <h3 class="category-title">Romance</h3>
+                        <p class="category-count">1,928 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=mystery'">
+                        <i class="fas fa-user-secret category-icon"></i>
+                        <h3 class="category-title">Mystery</h3>
+                        <p class="category-count">1,654 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=fantasy'">
+                        <i class="fas fa-dragon category-icon"></i>
+                        <h3 class="category-title">Fantasy</h3>
+                        <p class="category-count">2,103 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=self-help'">
+                        <i class="fas fa-lightbulb category-icon"></i>
+                        <h3 class="category-title">Self-Help</h3>
+                        <p class="category-count">987 Books</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="category-card" onclick="window.location.href='all-books.html?category=children'">
+                        <i class="fas fa-child category-icon"></i>
+                        <h3 class="category-title">Children</h3>
+                        <p class="category-count">1,234 Books</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Join Our Literary Circle</h2>
+                <p class="newsletter-text">Receive exclusive offers, new releases, and personalized book recommendations</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    {% endblock %}
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4 class="footer-title">About Literary Haven</h4>
+                    <p>Your premium destination for discovering exceptional books. We curate timeless classics and contemporary bestsellers for discerning readers worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-books.html">All Books</a></li>
+                        <li><a href="offers.html">Offers</a></li>
+                        <li><a href="wishlist.html">Wishlist</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="all-books.html?category=fiction">Fiction</a></li>
+                        <li><a href="all-books.html?category=history">History</a></li>
+                        <li><a href="all-books.html?category=mystery">Mystery</a></li>
+                        <li><a href="all-books.html?category=romance">Romance</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Literary Lane, Book City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> hello@literaryhaven.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Literary Haven. Crafted with passion for book lovers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking on a link
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                toggleSidebar();
+            });
+        });
+
+        // Scroll animation for fade-in elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.btn-add-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Added to Cart!';
+                this.style.background = 'linear-gradient(135deg, #722f37 0%, #8b3a45 100%)';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                }, 2500);
+            });
+        });
+
+        // Wishlist toggle function
+        function toggleWishlist(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                button.classList.add('active');
+                
+                // Gentle pulse animation
+                button.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 200);
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                button.classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
